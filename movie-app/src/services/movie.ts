@@ -1,6 +1,42 @@
 import axiosInstance from "./client";
 import { API_URLS } from "./api-urls";
 
+export interface IMovieDetailApiResponse {
+  id: number;
+  title: string;
+  original_title: string;
+  tagline: string;
+  overview: string;
+  poster_path: string;
+  backdrop_path: string;
+  vote_average: number;
+  vote_count: number;
+  release_date: string;
+  runtime: number;
+  status: string;
+  adult: boolean;
+  genres: { id: number; name: string }[];
+}
+
+export const fetchMovieDetail = async ({
+  id,
+  signal,
+}: {
+  id: number;
+  signal?: AbortSignal;
+}): Promise<IMovieDetailApiResponse> => {
+  try {
+    const response = await axiosInstance.get(API_URLS.movieDetail(id), {
+      signal,
+    });
+    return response.data;
+  } catch (error) {
+    throw new Error(
+      error instanceof Error ? error.message : "An unknown error occurred",
+    );
+  }
+};
+
 interface IMovieDetail {
   adult: boolean;
   backdrop_path: string;

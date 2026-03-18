@@ -1,4 +1,5 @@
-import { getMoviePoster } from "../../../utils";
+import { Link } from "react-router-dom";
+import { getMoviePoster, formatDate } from "../../../utils";
 import type { Movie } from "../../../types/movie";
 
 interface IMovieItemProps {
@@ -7,7 +8,7 @@ interface IMovieItemProps {
 
 const MovieItem: React.FC<IMovieItemProps> = ({ movie }) => {
   return (
-    <div className="movie-item">
+    <Link to={`/movie/${movie.id}`} className="movie-item">
       <h2 className="movie-item__title">{movie.title}</h2>
       <img
         className="movie-item__img"
@@ -19,7 +20,7 @@ const MovieItem: React.FC<IMovieItemProps> = ({ movie }) => {
       <p className="movie-item__description">{movie.overview}</p>
       <p className="movie-item__release-date">
         <span className="movie-item__release-date-label">Release Date:</span>{" "}
-        {movie.releaseDate}
+        {formatDate(movie.releaseDate)}
       </p>
       <p className="movie-item__rating">
         <span className="movie-item__rating-label">Rating:</span>{" "}
@@ -29,7 +30,7 @@ const MovieItem: React.FC<IMovieItemProps> = ({ movie }) => {
         <span className="movie-item__genre-label">Genre:</span> Action,
         Adventure
       </p>
-    </div>
+    </Link>
   );
 };
 

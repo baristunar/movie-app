@@ -26,3 +26,17 @@ export const getMoviePoster = (posterPath: string) => {
   const baseUrl = "https://image.tmdb.org/t/p/w300";
   return `${baseUrl}${posterPath}`;
 };
+
+export const getMovieBackdrop = (backdropPath: string) => {
+  const baseUrl = "https://image.tmdb.org/t/p/w1280";
+  return `${baseUrl}${backdropPath}`;
+};
+
+export const formatDate = (dateStr: string): string => {
+  if (!dateStr) return "";
+  return new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }).format(new Date(dateStr));
+};
