@@ -1,0 +1,27 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+}
+
+.app .app__main {
+  padding: 0 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.header {
+  background-color: var(--color-primary);
+  padding: 0.625rem 1.25rem;
+}
+
+.header .header__title {
+  color: var(--color-text-primary);
+  font-size: 1.25rem;
+  transition: color 0.3s ease;
+}
+
+.header .header__title:hover {
+  color: var(--color-text-secondary);
+  font-size: 1.25rem;
+}

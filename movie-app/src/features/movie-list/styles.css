@@ -1,0 +1,90 @@
+.movie-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.movie-list__loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--color-text-primary);
+  font-weight: bold;
+  font-size: 1.5rem;
+  height: 100vh;
+}
+
+.movie-list__loading--more {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem 0;
+  color: var(--color-text-primary);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.movie-list__loading--more::before {
+  content: "";
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--color-text-primary);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.movie-item {
+  background-color: var(--color-text-primary);
+  display: flex;
+  justify-content: flex-start;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.movie-item .movie-item__title {
+  color: var(--color-bg-surface);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.movie-item .movie-item__img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+
+.movie-item .movie-item__description {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.movie-item .movie-item__release-date,
+.movie-item .movie-item__rating,
+.movie-item .movie-item__genre {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.movie-item .movie-item__release-date-label,
+.movie-item .movie-item__rating-label,
+.movie-item .movie-item__genre-label {
+  font-weight: 600;
+  color: var(--color-bg-surface);
+}
