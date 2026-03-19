@@ -1,9 +1,15 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import MovieItem from "./movie-item";
 import "./styles.css";
 import { useFetchInfiniteMovies } from "../../hooks/useFetchInfiniteMovies";
+import { useDebounce } from "../../hooks/useDebounce";
 
 const MovieList = () => {
+  const [searchInput, setSearchInput] = useState("");
+  const debouncedQuery = useDebounce(searchInput, 500);
+  const query =
+    debouncedQuery.trim().length >= 2 ? debouncedQuery.trim() : undefined;
+
   const {
     data,
     isLoading,
@@ -11,7 +17,7 @@ const MovieList = () => {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useFetchInfiniteMovies();
+  } = useFetchInfiniteMovies(query);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -32,22 +38,37 @@ const MovieList = () => {
     return () => observer.disconnect();
   }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
 
-  if (isLoading) {
-    return <div className="movie-list__loading">Loading...</div>;
-  }
-
-  if (error) {
-    return <div className="movie-list__error">Error: {error.message}</div>;
-  }
-
   return (
-    <div className="movie-list">
-      {data?.results.map((movie) => (
-        <MovieItem key={movie.id} movie={movie} />
-      ))}
-      <div ref={sentinelRef} />
-      {isFetchingNextPage && (
-        <div className="movie-list__loading--more">Loading more...</div>
+    <div className="movie-list__wrapper">
+      <div className="movie-list__search">
+        <input
+          className="movie-list__search-input"
+          type="search"
+          placeholder="Search movies..."
+          value={searchInput}
+          onChange={(e) => setSearchInput(e.target.value)}
+        />
+      </div>
+
+      {isLoading ? (
+        <div className="movie-list__loading">Loading...</div>
+      ) : error ? (
+        <div className="movie-list__error">Error: {error.message}</div>
+      ) : (
+        <div className="movie-list">
+          {data?.results.length === 0 && (
+            <p className="movie-list__empty">
+              No movies found for "{debouncedQuery}".
+            </p>
+          )}
+          {data?.results.map((movie) => (
+            <MovieItem key={movie.id} movie={movie} />
+          ))}
+          <div ref={sentinelRef} />
+          {isFetchingNextPage && (
+            <div className="movie-list__loading--more">Loading more...</div>
+          )}
+        </div>
       )}
     </div>
   );

@@ -3,7 +3,7 @@ import { fetchMovies } from "../services/movie";
 import { STALE_TIMES } from "../constants";
 import { selectInfiniteMovies } from "../utils";
 
-export const useFetchInfiniteMovies = () => {
+export const useFetchInfiniteMovies = (query?: string) => {
   const {
     data,
     isLoading,
@@ -12,9 +12,9 @@ export const useFetchInfiniteMovies = () => {
     hasNextPage,
     isFetchingNextPage,
   } = useInfiniteQuery({
-    queryKey: ["movies"],
+    queryKey: ["movies", query ?? ""],
     queryFn: ({ signal, pageParam }) =>
-      fetchMovies({ signal, page: pageParam }),
+      fetchMovies({ signal, page: pageParam, query }),
     initialPageParam: 1,
     getNextPageParam: (lastPage) =>
       lastPage.page < lastPage.total_pages ? lastPage.page + 1 : undefined,

@@ -88,15 +88,16 @@ export interface IMovieApiResponse {
 export const fetchMovies = async ({
   signal,
   page = 1,
+  query,
 }: {
   signal?: AbortSignal;
   page?: number;
+  query?: string;
 }): Promise<IMovieApiResponse> => {
   try {
-    const response = await axiosInstance.get(API_URLS.movies, {
-      signal,
-      params: { page },
-    });
+    const url = query ? API_URLS.movieSearch : API_URLS.movies;
+    const params = query ? { page, query } : { page };
+    const response = await axiosInstance.get(url, { signal, params });
 
     return response.data;
   } catch (error) {
