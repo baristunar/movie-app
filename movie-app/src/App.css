@@ -41,3 +41,43 @@
   /* Font */
   --font-sans: "DM Sans", system-ui, sans-serif;
 }
+
+.error-boundary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 100vh;
+  padding: 2rem;
+  text-align: center;
+  background-color: var(--color-bg);
+}
+
+.error-boundary__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.error-boundary__message {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  max-width: 480px;
+}
+
+.error-boundary__button {
+  padding: 0.5rem 1.5rem;
+  background-color: var(--color-primary);
+  color: var(--color-primary-text);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.error-boundary__button:hover {
+  background-color: var(--color-primary-hover);
+}
