@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { getMoviePoster, formatDate } from "../../../utils";
+import { useGetGenres } from "../../../hooks/useGetGenres";
 import type { Movie } from "../../../types/movie";
 
 interface IMovieItemProps {
@@ -7,6 +8,12 @@ interface IMovieItemProps {
 }
 
 const MovieItem: React.FC<IMovieItemProps> = ({ movie }) => {
+  const { genreMap } = useGetGenres();
+  const genres = movie.genreIds
+    .map((id) => genreMap.get(id))
+    .filter(Boolean)
+    .join(", ");
+
   return (
     <Link to={`/movie/${movie.id}`} className="movie-item">
       <h2 className="movie-item__title">{movie.title}</h2>
@@ -26,10 +33,11 @@ const MovieItem: React.FC<IMovieItemProps> = ({ movie }) => {
         <span className="movie-item__rating-label">Rating:</span>{" "}
         {movie.voteAverage}/10
       </p>
-      <p className="movie-item__genre">
-        <span className="movie-item__genre-label">Genre:</span> Action,
-        Adventure
-      </p>
+      {genres && (
+        <p className="movie-item__genre">
+          <span className="movie-item__genre-label">Genre:</span> {genres}
+        </p>
+      )}
     </Link>
   );
 };

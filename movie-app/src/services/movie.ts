@@ -1,6 +1,30 @@
 import axiosInstance from "./client";
 import { API_URLS } from "./api-urls";
 
+export interface IGenre {
+  id: number;
+  name: string;
+}
+
+export interface IGenreListApiResponse {
+  genres: IGenre[];
+}
+
+export const fetchGenres = async ({
+  signal,
+}: {
+  signal?: AbortSignal;
+}): Promise<IGenreListApiResponse> => {
+  try {
+    const response = await axiosInstance.get(API_URLS.genres, { signal });
+    return response.data;
+  } catch (error) {
+    throw new Error(
+      error instanceof Error ? error.message : "An unknown error occurred",
+    );
+  }
+};
+
 export interface IMovieDetailApiResponse {
   id: number;
   title: string;
